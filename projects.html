@@ -3,266 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects — Prashant Mishra</title>
+  <title>Projects — Prashant Mishra · IIT Indore</title>
+  <meta name="description" content="Engineering portfolio of Prashant Mishra: two-issue RV32IM out-of-order RISC-V processor, Triton FlashAttention-2 and PagedAttention kernels, DSIC O-RAN slicing, SystemVerilog GPU crossbar, and applied ML systems." />
+  <link rel="canonical" href="https://prashantmishra-homepage.vercel.app/projects" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Projects — Prashant Mishra · IIT Indore" />
+  <meta property="og:description" content="Verified hardware RTL, GPU attention kernels, O-RAN mechanism design, and ML engineering repositories by Prashant Mishra." />
+  <meta property="og:url" content="https://prashantmishra-homepage.vercel.app/projects" />
+  <meta property="og:site_name" content="Prashant Mishra" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Projects — Prashant Mishra · IIT Indore" />
+  <meta name="twitter:description" content="Verified hardware RTL, GPU attention kernels, O-RAN mechanism design, and ML engineering repositories by Prashant Mishra." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pm-theme');
+        var d = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="top-spectrum-bar" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand">
+        <span class="google-dots" aria-hidden="true">
+          <span class="g-dot g-dot--blue"></span>
+          <span class="g-dot g-dot--red"></span>
+          <span class="g-dot g-dot--yellow"></span>
+          <span class="g-dot g-dot--green"></span>
+        </span>
+        <span class="nav-brand-name">Prashant Mishra</span>
+        <span class="nav-brand-affil">IIT Indore</span>
+      </a>
 
-<nav class="navbar">
-  <a href="index.html" class="nav-brand">
-    <div class="nav-dots"><span class="nav-dot"></span><span class="nav-dot"></span><span class="nav-dot"></span><span class="nav-dot"></span></div>
-    Prashant Mishra
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="projects.html" class="active">Projects</a></li>
-    <li><a href="research.html">Research</a></li>
-    <li><a href="achievements.html">Achievements</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-  <a href="https://drive.google.com/file/d/1WDs9i8VW8WULEfpdkIzHE_46-DT4Z_GR/view?usp=sharing" target="_blank" class="nav-cta btn ripple-btn">
-    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-    Resume
-  </a>
-  <div class="nav-toggle"><span></span><span></span><span></span></div>
-</nav>
+      <ul class="nav-links" id="primaryNav">
+        <li><a href="index.html" data-route="">Home</a></li>
+        <li><a href="research.html" data-route="research">Research</a></li>
+        <li><a href="projects.html" data-route="projects" class="active" aria-current="page">Projects</a></li>
+        <li><a href="about.html" data-route="about">About</a></li>
+        <li><a href="achievements.html" data-route="achievements">Achievements</a></li>
+        <li><a href="contact.html" data-route="contact">Contact</a></li>
+        <li class="nav-drawer-cta-item">
+          <a href="https://drive.google.com/file/d/1WDs9i8VW8WULEfpdkIzHE_46-DT4Z_GR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-drawer-cta">CV / Resume ↗</a>
+        </li>
+      </ul>
 
-<div class="page-content">
-
-<div class="page-hero">
-  <a href="index.html" class="page-hero-back">
-    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-    Back to Home
-  </a>
-  <div class="section-label">Work</div>
-  <h1>Projects</h1>
-  <p>Hardware design, AI research, wireless systems — end-to-end.</p>
-</div>
-
-<section>
-
-  <!-- ── HARDWARE / ARCHITECTURE ── -->
-  <div class="section-label" style="margin-bottom:16px;">Computer Architecture & Hardware</div>
-
-  <!-- Featured RISC-V -->
-  <div class="featured-card reveal" style="margin-bottom:24px;">
-    <div class="featured-card-content">
-      <span class="badge">⭐ Featured · Computer Architecture</span>
-      <h3>RISC-V Pipelined Processor Implementation</h3>
-      <p>A complete 5-stage pipelined processor implementing the RV32I ISA in Verilog. Features full hazard detection (data and control hazards), a forwarding/bypassing unit for performance, branch prediction, and complete testbench verification. The design follows classical pipeline architecture: Instruction Fetch → Decode → Execute → Memory → Write-back.</p>
-      <div class="project-tech" style="margin-bottom:20px;">
-        <span class="tech-tag blue">Verilog HDL</span>
-        <span class="tech-tag green">RISC-V RV32I ISA</span>
-        <span class="tech-tag">5-Stage Pipeline</span>
-        <span class="tech-tag red">Hazard Detection Unit</span>
-        <span class="tech-tag">Data Forwarding</span>
-        <span class="tech-tag">Branch Prediction</span>
-        <span class="tech-tag yellow">Icarus Verilog</span>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <a href="https://drive.google.com/file/d/1WDs9i8VW8WULEfpdkIzHE_46-DT4Z_GR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-cta btn btn-primary btn-sm">CV / Resume</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="https://github.com/starkgit91/RISC-V-Pipelined-Processor-Implementation" target="_blank" class="btn btn-primary ripple-btn" style="font-size:14px;padding:9px 20px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          View on GitHub
-        </a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-content">
+    <section class="page-hero" aria-labelledby="projects-hero-title">
+      <div class="section-container">
+        <a href="index.html" class="page-hero-back"><span aria-hidden="true">←</span> Back to Home</a>
+        <p class="section-kicker">Engineering &amp; Systems</p>
+        <h1 id="projects-hero-title">Systems &amp; Open Source Engineering</h1>
+        <p class="page-hero-lead">Verified RISC-V out-of-order silicon, SystemVerilog GPU interconnects and CDC primitives, Triton FlashAttention-2 and PagedAttention kernels, DSIC O-RAN allocators, and applied ML repositories.</p>
+      </div>
+    </section>
+
+    <section class="page-section page-section--surface" aria-labelledby="projects-portfolio-title">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">Repositories &amp; Benchmarks</p>
+          <h2 id="projects-portfolio-title" class="section-title">Full Engineering Portfolio</h2>
+          <p class="section-lead">Filter by engineering domain across RTL microarchitecture, ML systems kernels, O-RAN slicing, security, and applied ML implementations.</p>
+        </div>
+
+        <div data-mount="systems-showcase" data-featured-only="false" data-show-filters="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="google-dots" aria-hidden="true">
+          <span class="g-dot g-dot--blue"></span>
+          <span class="g-dot g-dot--red"></span>
+          <span class="g-dot g-dot--yellow"></span>
+          <span class="g-dot g-dot--green"></span>
+        </span>
+        <span class="footer-tagline">Hardware Systems, O-RAN Wireless &amp; ML Research</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/starkgit91" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/in/prashant-mishra-976708157" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://codeforces.com/profile/thetwoface" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
+        <a href="https://drive.google.com/file/d/1WDs9i8VW8WULEfpdkIzHE_46-DT4Z_GR/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV PDF ↗</a>
+      </nav>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Prashant Mishra · IIT Indore</p>
+        <a href="#top" class="footer-top-link">Back to top ↑</a>
       </div>
     </div>
-    <div class="featured-card-icon">🖥️</div>
-  </div>
+  </footer>
 
-  <!-- ── WIRELESS / NETWORKING ── -->
-  <div class="section-label" style="margin-bottom:16px;margin-top:40px;">Wireless & Networking (AI/ML)</div>
-  <div class="card-grid stagger-children" style="margin-bottom:48px;">
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-icon" style="background:var(--blue-light);">📡</div>
-        <div class="project-meta">
-          <h3>LLM-Driven Network Slicing via RIC</h3>
-          <p>M.Tech Thesis · IIT Indore · Ongoing</p>
-        </div>
-      </div>
-      <div class="project-card-body">
-        <p class="project-desc">Designing an intelligent network slicing framework using Large Language Models (LLMs) on the O-RAN RAN Intelligent Controller (RIC). The system deploys xApps and rApps to autonomously manage radio resource allocation, QoS enforcement, and slice lifecycle in 5G NR networks. Integrates real-time telemetry with LLM inference for adaptive decision-making.</p>
-        <div class="project-tech">
-          <span class="tech-tag blue">O-RAN RIC</span>
-          <span class="tech-tag">xApp / rApp</span>
-          <span class="tech-tag green">5G NR</span>
-          <span class="tech-tag">LLM</span>
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag red">Network Slicing</span>
-        </div>
-      </div>
-      <div class="project-card-footer">
-        <a href="https://github.com/starkgit91" target="_blank" class="project-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          GitHub
-        </a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-icon" style="background:var(--red-light);">🔐</div>
-        <div class="project-meta">
-          <h3>Zero-Day Attack Detection</h3>
-          <p>IEEE Publication · Security ML</p>
-        </div>
-      </div>
-      <div class="project-card-body">
-        <p class="project-desc">ML-based network intrusion detection system for identifying zero-day cyberattacks in real-time network traffic. Uses ensemble classifiers and unsupervised anomaly detection to flag novel attack patterns without prior signatures. Published in IEEE proceedings.</p>
-        <div class="project-tech">
-          <span class="tech-tag red">IEEE Published</span>
-          <span class="tech-tag">Ensemble ML</span>
-          <span class="tech-tag">Anomaly Detection</span>
-          <span class="tech-tag green">Python</span>
-          <span class="tech-tag">Network Security</span>
-        </div>
-      </div>
-      <div class="project-card-footer">
-        <a href="research.html" class="project-link">Read Paper →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── AI / ML ── -->
-  <div class="section-label" style="margin-bottom:16px;margin-top:8px;">AI & Machine Learning</div>
-  <div class="card-grid stagger-children">
-
-    <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-icon" style="background:var(--green-light);">🎙️</div>
-        <div class="project-meta">
-          <h3>Automatic Speech Recognition (ASR)</h3>
-          <p>Deep Learning · RNN / LSTM</p>
-        </div>
-      </div>
-      <div class="project-card-body">
-        <p class="project-desc">End-to-end ASR pipeline using deep Bidirectional LSTM networks with CTC loss. Integrated beam search decoding, temporal smoothing, and MFCC feature extraction achieving state-of-the-art Word Error Rate on benchmark corpora.</p>
-        <div class="project-tech">
-          <span class="tech-tag green">Bi-LSTM</span>
-          <span class="tech-tag">CTC Loss</span>
-          <span class="tech-tag blue">PyTorch</span>
-          <span class="tech-tag">MFCC</span>
-          <span class="tech-tag">Beam Search</span>
-        </div>
-      </div>
-      <div class="project-card-footer">
-        <a href="https://github.com/starkgit91" target="_blank" class="project-link">GitHub →</a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-icon" style="background:var(--yellow-light);">🧬</div>
-        <div class="project-meta">
-          <h3>Neural Modeling of Genetic Circuits</h3>
-          <p>IIT Kanpur Research Internship</p>
-        </div>
-      </div>
-      <div class="project-card-body">
-        <p class="project-desc">Collaborated with Prof. Abhilash Patel at IIT Kanpur to model synthetic genetic circuits using first and second-order system approximations. Employed neural ODEs and RL-based control to simulate biological switches and logic gates, accelerating biological circuit design.</p>
-        <div class="project-tech">
-          <span class="tech-tag yellow">Neural ODEs</span>
-          <span class="tech-tag">RL Control</span>
-          <span class="tech-tag green">Synthetic Biology</span>
-          <span class="tech-tag">Python</span>
-        </div>
-      </div>
-      <div class="project-card-footer">
-        <a href="research.html" class="project-link">Research →</a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-icon" style="background:var(--blue-light);">👁️</div>
-        <div class="project-meta">
-          <h3>ODIR-5K Eye Disease Classifier</h3>
-          <p>Medical Imaging · Self-Supervised Learning</p>
-        </div>
-      </div>
-      <div class="project-card-body">
-        <p class="project-desc">Tackled long-tail multilabel retinal disease classification using self-supervised ResNet variants with contrastive pretraining. Incorporated focal loss and class-balanced sampling to achieve significant macro F1-score improvements over supervised baselines.</p>
-        <div class="project-tech">
-          <span class="tech-tag blue">Self-Supervised</span>
-          <span class="tech-tag">ResNet</span>
-          <span class="tech-tag red">Contrastive Loss</span>
-          <span class="tech-tag">Medical Imaging</span>
-          <span class="tech-tag green">PyTorch</span>
-        </div>
-      </div>
-      <div class="project-card-footer">
-        <a href="https://github.com/starkgit91" target="_blank" class="project-link">GitHub →</a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-icon" style="background:var(--red-light);">📊</div>
-        <div class="project-meta">
-          <h3>SHL Assessment Recommender</h3>
-          <p>LLM + Vector Retrieval · Production</p>
-        </div>
-      </div>
-      <div class="project-card-body">
-        <p class="project-desc">Semantic retrieval system using Gemini LLM embeddings and a vector database to recommend SHL psychometric assessment modules based on job descriptions. Optimized for sub-100ms inference latency and deployed on Vercel with modular FastAPI backend.</p>
-        <div class="project-tech">
-          <span class="tech-tag red">Gemini LLM</span>
-          <span class="tech-tag">Vector DB</span>
-          <span class="tech-tag blue">FastAPI</span>
-          <span class="tech-tag">Vercel</span>
-          <span class="tech-tag">RAG</span>
-        </div>
-      </div>
-      <div class="project-card-footer">
-        <a href="https://github.com/starkgit91" target="_blank" class="project-link">GitHub →</a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-card-header">
-        <div class="project-icon" style="background:var(--green-light);">🔧</div>
-        <div class="project-meta">
-          <h3>Car Repair Shop Management System</h3>
-          <p>Full-Stack · Node.js + MongoDB</p>
-        </div>
-      </div>
-      <div class="project-card-body">
-        <p class="project-desc">Full-stack web application for managing automotive repair shop operations including employee records, service tickets, appointment scheduling, and role-based authentication. Built with Node.js, Express, MongoDB and real-time analytics dashboard.</p>
-        <div class="project-tech">
-          <span class="tech-tag green">Node.js</span>
-          <span class="tech-tag">Express</span>
-          <span class="tech-tag blue">MongoDB</span>
-          <span class="tech-tag">REST API</span>
-          <span class="tech-tag">JWT Auth</span>
-        </div>
-      </div>
-      <div class="project-card-footer">
-        <a href="https://github.com/starkgit91" target="_blank" class="project-link">GitHub →</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-</div>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="research.html">Research</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://github.com/starkgit91" target="_blank">GitHub ↗</a>
-    </div>
-    <p class="footer-copy">© 2025 Prashant Mishra · IIT Indore</p>
-  </div>
-</footer>
-
-<script src="js/main.js"></script>
+  <script defer src="js/data/portfolio-data.js"></script>
+  <script defer src="js/core/theme.js"></script>
+  <script defer src="js/core/nav.js"></script>
+  <script defer src="js/renderers/publications.js"></script>
+  <script defer src="js/renderers/projects.js"></script>
+  <script defer src="js/renderers/sections.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>

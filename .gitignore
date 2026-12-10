@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+.vercel/
+
+# Logs & Environment
+*.log
+.env
+.env.*
+
+# Editor & OS Noise
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db

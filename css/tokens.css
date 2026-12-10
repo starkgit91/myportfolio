@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Design Tokens — Material 3 / Google Research Aesthetic
+   Light (:root, [data-theme="light"]) & Dark ([data-theme="dark"])
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ── Surfaces ── */
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F8F9FA;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-tonal: #F1F3F4;
+  --bg-code: #F8F9FA;
+  --bg-navbar: rgba(255, 255, 255, 0.92);
+
+  /* ── Ink / Typography Colors ── */
+  --ink-primary: #1F1F1F;
+  --ink-secondary: #444746;
+  --ink-muted: #5F6368;
+  --ink-on-accent: #FFFFFF;
+
+  /* ── Borders & Focus ── */
+  --border-subtle: #E3E3E3;
+  --border-strong: #DADCE0;
+  --border-focus: #1A73E8;
+
+  /* ── Primary Accent (Google Blue) ── */
+  --accent: #1A73E8;
+  --accent-hover: #1765CC;
+  --accent-soft: #E8F0FE;
+  --accent-ink: #174EA6;
+
+  /* ── Restrained 4-Color Google Structural Motif ── */
+  /* Blue: Systems / Computer Architecture */
+  --g-blue: #4285F4;
+  --g-blue-soft: #E8F0FE;
+  --g-blue-ink: #174EA6;
+
+  /* Red: Wireless / Security */
+  --g-red: #EA4335;
+  --g-red-soft: #FCE8E6;
+  --g-red-ink: #B31412;
+
+  /* Yellow: Honors / Verification */
+  --g-yellow: #FBBC05;
+  --g-yellow-soft: #FEF7E0;
+  --g-yellow-ink: #7A5900;
+
+  /* Green: AI / Research */
+  --g-green: #34A853;
+  --g-green-soft: #E6F4EA;
+  --g-green-ink: #137333;
+
+  /* ── Elevation (Material 3 subtle shadows + 1px hairline default) ── */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(60, 64, 67, 0.08);
+  --shadow-nav: 0 1px 3px rgba(60, 64, 67, 0.08), 0 4px 12px rgba(60, 64, 67, 0.06);
+  --shadow-hover: 0 2px 6px rgba(60, 64, 67, 0.12), 0 6px 16px rgba(60, 64, 67, 0.08);
+  --shadow-card: 0 1px 2px rgba(60, 64, 67, 0.05);
+
+  /* ── Typography ── */
+  --font-display: 'Plus Jakarta Sans', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ── Type Scale ── */
+  --text-display: clamp(2.25rem, 4vw, 3.25rem);
+  --text-h1: clamp(2rem, 3.4vw, 2.75rem);
+  --text-h2: clamp(1.5rem, 2.5vw, 1.875rem);
+  --text-h3: 1.125rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* ── Leading, Tracking & Measure ── */
+  --leading-display: 1.12;
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-body: 1.65;
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-mono: 0.04em;
+  --measure-prose: 70ch;
+
+  /* ── Spacing Scale ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --section-py: clamp(48px, 6vw, 72px);
+
+  /* ── Layout & Container ── */
+  --container-max: 1120px;
+  --container-narrow: 840px;
+  --nav-height: 64px;
+  --topbar-height: 2px;
+
+  /* ── Border Radii ── */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* ── Motion & Layers ── */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --z-nav: 1000;
+  --z-drawer: 990;
+  --z-toast: 1100;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ── Surfaces ── */
+  --bg-canvas: #131314;
+  --bg-surface: #1E1F20;
+  --bg-surface-elevated: #28292A;
+  --bg-surface-tonal: #2A2B2D;
+  --bg-code: #1B1C1D;
+  --bg-navbar: rgba(19, 19, 20, 0.90);
+
+  /* ── Ink / Typography Colors ── */
+  --ink-primary: #E3E3E3;
+  --ink-secondary: #C4C7C5;
+  --ink-muted: #9AA0A6;
+  --ink-on-accent: #062E6F;
+
+  /* ── Borders & Focus ── */
+  --border-subtle: #2D2E30;
+  --border-strong: #3C4043;
+  --border-focus: #8AB4F8;
+
+  /* ── Primary Accent ── */
+  --accent: #8AB4F8;
+  --accent-hover: #A8C7FA;
+  --accent-soft: rgba(138, 180, 248, 0.14);
+  --accent-ink: #D2E3FC;
+
+  /* ── Dark Soft / Ink Motifs ── */
+  --g-blue-soft: rgba(66, 133, 244, 0.16);
+  --g-blue-ink: #8AB4F8;
+
+  --g-red-soft: rgba(234, 67, 53, 0.16);
+  --g-red-ink: #F28B82;
+
+  --g-yellow-soft: rgba(251, 188, 5, 0.15);
+  --g-yellow-ink: #FDD663;
+
+  --g-green-soft: rgba(52, 168, 83, 0.16);
+  --g-green-ink: #81C995;
+
+  /* ── Dark Elevation ── */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-nav: 0 2px 8px rgba(0, 0, 0, 0.36);
+  --shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.24);
+}

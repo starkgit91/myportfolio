@@ -1,89 +1,191 @@
-// ── Navbar scroll effect ──
-const navbar = document.querySelector('.navbar');
-window.addEventListener('scroll', () => {
-  navbar?.classList.toggle('scrolled', window.scrollY > 10);
-});
+/**
+ * Portfolio Main Entrypoint
+ * --------------------------------------------------------------------------
+ * Bootstraps theme, navigation, section mounts, delegated clipboard actions,
+ * and reduced-motion-safe scroll reveals on DOMContentLoaded.
+ */
+(function (global) {
+  'use strict';
 
-// ── Mobile nav toggle ──
-const toggle = document.querySelector('.nav-toggle');
-const navLinks = document.querySelector('.nav-links');
-toggle?.addEventListener('click', () => navLinks?.classList.toggle('open'));
-document.addEventListener('click', (e) => {
-  if (!toggle?.contains(e.target) && !navLinks?.contains(e.target)) {
-    navLinks?.classList.remove('open');
+  var Portfolio = (global.Portfolio = global.Portfolio || {});
+
+  function mountAllSections(data) {
+    if (!data) return;
+
+    var mountMap = {
+      'hero-metrics': Portfolio.renderHeroMetrics,
+      'news-list': Portfolio.renderNews,
+      'research-pillars': Portfolio.renderPillars,
+      publications: Portfolio.renderPublications,
+      'thesis-architecture': Portfolio.renderThesisArchitecture,
+      'research-deep-dive': Portfolio.renderResearchDeepDive,
+      'systems-showcase': Portfolio.renderProjects,
+      'teaching-service': Portfolio.renderTeachingService,
+      timeline: Portfolio.renderTimeline,
+      'skills-grid': Portfolio.renderSkills,
+      achievements: Portfolio.renderAchievements,
+      'achievements-stats': Portfolio.renderAchievements,
+      'achievements-honors': Portfolio.renderAchievements,
+      'achievements-hackathons': Portfolio.renderAchievements,
+      'achievements-cp': Portfolio.renderAchievements,
+      'contact-grid': Portfolio.renderContact
+    };
+
+    var targets = document.querySelectorAll('[data-mount]');
+    targets.forEach(function (el) {
+      var mountName = el.getAttribute('data-mount');
+      var renderer = mountMap[mountName];
+      if (typeof renderer === 'function') {
+        renderer(el, data, mountName);
+      }
+    });
   }
-});
 
-// ── Set active nav link ──
-const currentPage = location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('.nav-links a').forEach(a => {
-  if (a.getAttribute('href') === currentPage) a.classList.add('active');
-});
-
-// ── Scroll reveal ──
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+  function flashButtonLabel(btn, tempText) {
+    if (!btn || btn.dataset.copyLock === '1') return;
+    if (btn.classList.contains('contact-copy-btn') || btn.classList.contains('pub-copy-btn')) {
+      var original = btn.textContent;
+      btn.dataset.copyLock = '1';
+      btn.textContent = tempText;
+      global.setTimeout(function () {
+        btn.textContent = original;
+        delete btn.dataset.copyLock;
+      }, 1800);
     }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  }
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  function bindClipboardDelegates() {
+    document.addEventListener('click', function (e) {
+      var emailBtn = e.target.closest('[data-copy-email]');
+      if (emailBtn) {
+        var email = emailBtn.getAttribute('data-copy-email');
+        if (email && Portfolio.copyText) {
+          Promise.resolve(Portfolio.copyText(email, 'Copied ' + email)).then(function (ok) {
+            if (ok) flashButtonLabel(emailBtn, 'Copied');
+          });
+        }
+        return;
+      }
 
-// ── Stagger children ──
-document.querySelectorAll('.stagger-children > *').forEach((el, i) => {
-  el.style.transitionDelay = `${i * 0.08}s`;
-  el.classList.add('reveal');
-  observer.observe(el);
-});
+      var textBtn = e.target.closest('[data-copy-text]');
+      if (textBtn) {
+        var text = textBtn.getAttribute('data-copy-text');
+        if (text && Portfolio.copyText) {
+          Promise.resolve(Portfolio.copyText(text, 'Copied BibTeX to clipboard')).then(function (ok) {
+            if (ok) flashButtonLabel(textBtn, 'Copied');
+          });
+        }
+      }
+    });
+  }
 
-// ── Animated counter ──
-function animateCounter(el) {
-  const target = parseInt(el.dataset.target);
-  const duration = 1500;
-  const start = performance.now();
-  const update = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.round(eased * target) + (el.dataset.suffix || '');
-    if (progress < 1) requestAnimationFrame(update);
-  };
-  requestAnimationFrame(update);
-}
+  function bindSmoothAnchorScroll() {
+    var reducedMotion =
+      global.matchMedia &&
+      global.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const counterObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      animateCounter(entry.target);
-      counterObserver.unobserve(entry.target);
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      var href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      if (href === '#top') {
+        e.preventDefault();
+        global.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        return;
+      }
+      var target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  }
+
+  function initScrollReveals() {
+    var els = document.querySelectorAll('.reveal');
+    if (!els.length) return;
+
+    var reducedMotion =
+      global.matchMedia &&
+      global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion || !('IntersectionObserver' in global)) {
+      els.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+      return;
     }
-  });
-}, { threshold: 0.5 });
 
-document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+    var observer = new global.IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
 
-// ── Smooth scroll for anchor links ──
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    els.forEach(function (el) {
+      el.classList.add('reveal-ready');
+      observer.observe(el);
+    });
+  }
+
+  function syncOptionalProfileImage(data) {
+    var profile = data && data.profile;
+    if (!profile || !profile.profileImage || typeof profile.profileImage !== 'string') return;
+    var raw = profile.profileImage.trim();
+    if (!raw) return;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw) && !/^https?:\/\//i.test(raw)) return;
+    var emblems = document.querySelectorAll('.identity-emblem');
+    emblems.forEach(function (emblem) {
+      var img = document.createElement('img');
+      img.className = 'identity-photo';
+      img.src = raw;
+      img.alt = profile.name || 'Profile portrait';
+      emblem.replaceWith(img);
+    });
+  }
+
+  function scrollToInitialHash() {
+    var hash = global.location && global.location.hash;
+    if (!hash || hash.length < 2) return;
+    var target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch (e) {
+      target = null;
     }
-  });
-});
+    if (!target) return;
+    var reducedMotion =
+      global.matchMedia &&
+      global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'start'
+    });
+  }
 
-// ── Card hover tilt effect ──
-document.querySelectorAll('.card, .project-card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `translateY(-4px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`;
+  document.addEventListener('DOMContentLoaded', function () {
+    if (Portfolio.theme && typeof Portfolio.theme.init === 'function') {
+      Portfolio.theme.init();
+    }
+    if (Portfolio.nav && typeof Portfolio.nav.init === 'function') {
+      Portfolio.nav.init();
+    }
+
+    syncOptionalProfileImage(global.PORTFOLIO_DATA);
+    mountAllSections(global.PORTFOLIO_DATA);
+    bindClipboardDelegates();
+    bindSmoothAnchorScroll();
+    initScrollReveals();
+    scrollToInitialHash();
   });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
-});
+})(window);

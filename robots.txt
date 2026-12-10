@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prashantmishra-homepage.vercel.app/sitemap.xml
