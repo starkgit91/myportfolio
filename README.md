@@ -9,7 +9,7 @@ This repository uses a **zero-build static web stack** (no Node.js bundler, no f
 - **Semantic HTML5** across six clean-routed pages (`index.html`, `research.html`, `projects.html`, `about.html`, `achievements.html`, `contact.html`)
 - **Modular CSS3** built on Material 3 / Google Research design tokens (`css/tokens.css`) and light/dark responsive styles (`css/style.css`)
 - **Deferred Vanilla JS** consuming a single verified data source (`js/data/portfolio-data.js` exporting `window.PORTFOLIO_DATA`) via lightweight core and section renderer modules (`js/core/*`, `js/renderers/*`, `js/main.js`)
-- **SEO & Brand Assets**: `assets/favicon.svg`, `robots.txt`, and `sitemap.xml`
+- **SEO, CV & Brand Assets**: `assets/favicon.svg`, `assets/profile.jpg`, `assets/PrashantMishra_CV.pdf`, `robots.txt`, and `sitemap.xml`
 
 ## Vercel Clean URLs
 
@@ -28,16 +28,16 @@ HTML navigation links keep `.html` suffixes so local static servers work without
 
 ## Editing Portfolio Content
 
-All structured portfolio content (profile metadata, metrics, news, research pillars, publications, engineering systems, teaching/service, timeline, achievements, skills, and navigation) lives in:
+All structured portfolio content (profile metadata, metrics, news, research pillars, publications, engineering systems, teaching/service, timeline, achievements, coursework, skills, and navigation) lives in:
 
 - **`js/data/portfolio-data.js`** (`window.PORTFOLIO_DATA`)
 
 Common updates:
 
-1. **Profile portrait**: Place an image at `assets/profile.jpg` and update `profile.profileImage` from `null` to `'assets/profile.jpg'`. While `null`, the UI displays a geometric `PM` monogram.
-2. **Academic profiles & email**: Populate `profile.scholarUrl`, `profile.orcidUrl`, or `profile.institutionalEmail` when verified. Verify `profile.email` (`prashant56m@gmail.com` vs `prashant66m@gmail.com` noted inline).
+1. **Profile portrait & CV**: `assets/profile.jpg` (extracted from the Master Resume PDF) and `assets/PrashantMishra_CV.pdf` are referenced by `profile.profileImage` and `profile.resumeUrl`. While `profile.profileImage` is `null`, the UI falls back to a geometric `PM` monogram.
+2. **Academic profiles & contact**: `profile.email` (`mishraprashant.iit@gmail.com`), `profile.institutionalEmail` (`mt2502102014@iiti.ac.in`), and `profile.phone` (`+91-9140637106`) are populated from the Master Resume; optional `profile.scholarUrl` / `profile.orcidUrl` can be filled when public profiles exist.
 3. **Publications & BibTeX**: Fill in optional `year`, `venue`, `doi`, `links`, and `bibtex` fields in `publications` as manuscripts are accepted or archival metadata becomes available. Fields left `null` are omitted cleanly in the UI.
-4. **Projects & Teaching**: Append entries to `projects` or `teachingAndService` (set `verified: true` for active teaching/service items).
+4. **Projects, Coursework, Beyond Research & Teaching**: Append entries to `projects`, `coursework`, `beyondResearch`, or `teachingAndService` (set `verified: true` for active teaching/service items).
 
 ## Local Preview & Verification
 
