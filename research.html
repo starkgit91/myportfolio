@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pm-theme');
+        var d = t === 'dark';
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <title>Research Program &amp; Publications — Prashant Mishra | IIT Indore</title>
+  <meta name="description" content="Research pillars, submitted manuscripts, IEEE IECS proceedings, AMD GPU inference report, M.Tech thesis architecture on LLM/causal RL O-RAN 5G NR slicing at IIT Indore, and IIT Kanpur research on LTspice, MATLAB, and Neural ODE modeling of genetic circuits." />
+  <meta name="author" content="Prashant Mishra" />
+  <link rel="canonical" href="https://starkgit91.github.io/myportfolio/research.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Prashant Mishra" />
+  <meta property="og:title" content="Research Program &amp; Publications — Prashant Mishra" />
+  <meta property="og:description" content="Research pillars, manuscripts, IEEE IECS proceedings, M.Tech O-RAN 5G NR slicing architecture at IIT Indore, and IIT Kanpur genetic circuit control deep dive." />
+  <meta property="og:url" content="https://starkgit91.github.io/myportfolio/research.html" />
+  <meta property="og:image" content="https://starkgit91.github.io/myportfolio/assets/profile.jpg" />
+  <meta property="og:image:alt" content="Portrait of Prashant Mishra" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Research Program &amp; Publications — Prashant Mishra" />
+  <meta name="twitter:description" content="Research pillars, publications, M.Tech O-RAN 5G NR slicing architecture, and IIT Kanpur LTspice/MATLAB/Neural ODE internship by Prashant Mishra (IIT Indore)." />
+  <meta name="twitter:image" content="https://starkgit91.github.io/myportfolio/assets/profile.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Roboto+Slab:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/academic.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="top-spectrum-bar" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand">
+        <span class="google-dots" aria-hidden="true">
+          <span class="g-dot g-dot--blue"></span>
+          <span class="g-dot g-dot--red"></span>
+          <span class="g-dot g-dot--yellow"></span>
+          <span class="g-dot g-dot--green"></span>
+        </span>
+        <span class="nav-brand-name">prashant</span>
+        <span class="nav-brand-affil">· IIT Indore</span>
+      </a>
+
+      <ul class="nav-links" id="primaryNav">
+        <li><a href="index.html" data-route="">about</a></li>
+        <li><a href="research.html" data-route="research" class="active" aria-current="page">publications</a></li>
+        <li><a href="projects.html" data-route="projects">Projects</a></li>
+        <li><a href="about.html" data-route="about">cv</a></li>
+        <li class="more"><details>
+          <summary>more</summary>
+          <ul>
+            <li><a href="achievements.html" data-route="achievements">Achievements</a></li>
+            <li><a href="teaching.html">Teaching</a></li>
+            <li><a href="beyond-academics.html">Beyond Academics</a></li>
+          </ul>
+        </details></li>
+        <li><a href="contact.html" data-route="contact">Contact</a></li>
+        <li class="nav-drawer-cta-item">
+          <a href="assets/Prashant_Mishra_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-drawer-cta">CV PDF ↗</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-search-btn" id="quickJumpBtn" aria-label="Quick jump search" title="Quick jump (⌘K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="nav-search-label">Search</span>
+          <kbd class="nav-search-kbd">⌘K</kbd>
+        </button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <a href="assets/Prashant_Mishra_Academic_CV.pdf" target="_blank" rel="noopener" class="nav-cta btn btn-primary btn-sm">CV PDF</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-content papers">
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="research-page-title">
+      <div class="section-container">
+        <a href="index.html" class="page-hero-back">← Back to Home</a>
+        <span class="section-kicker">Research</span>
+        <h1 id="research-page-title">Publications</h1>
+        <p class="page-hero-lead">Papers and reports · <a href="#publication-tools" id="show-tools" aria-expanded="false" aria-controls="publication-tools">Search and filter</a></p>
+      </div>
+    </section>
+
+    <!-- Full Publications & Manuscripts -->
+    <section class="page-section" id="publications" aria-labelledby="pubs-heading">
+      <div class="section-container">
+        <div class="section-head">
+          <h2 id="pubs-heading" class="section-title">Papers, thesis and technical reports</h2>
+        </div>
+        <div data-mount="publications" data-show-filters="true"></div>
+      </div>
+    </section>
+
+    <!-- Research Pillars -->
+    <section class="page-section page-section--surface" id="pillars" aria-labelledby="pillars-heading">
+      <div class="section-container">
+        <h2 id="pillars-heading" class="section-title">Research Pillars</h2>
+        <div data-mount="research-pillars"></div>
+      </div>
+    </section>
+
+
+
+    <!-- M.Tech Thesis System Architecture -->
+    <section class="page-section page-section--surface" id="thesis" aria-labelledby="thesis-heading">
+      <div class="section-container">
+        <h2 id="thesis-heading" class="section-title">O-RAN and 5G NR Network Slicing</h2>
+        <div data-mount="thesis-architecture"></div>
+      </div>
+    </section>
+
+    <!-- IIT Kanpur Research Deep-Dive -->
+    <section class="page-section" id="internship" aria-labelledby="internship-heading">
+      <div class="section-container">
+        <h2 id="internship-heading" class="section-title">Genetic Circuit Modeling and Neural Control</h2>
+        <div data-mount="research-deep-dive"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Prashant Mishra · IIT Indore · <a href="https://github.com/starkgit91/myportfolio">source</a></p>
+  </footer>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/data/portfolio-data.js"></script>
+  <script defer src="js/core/theme.js"></script>
+  <script defer src="js/core/nav.js"></script>
+  <script defer src="js/renderers/publications.js"></script>
+  <script defer src="js/renderers/projects.js"></script>
+  <script defer src="js/renderers/sections.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

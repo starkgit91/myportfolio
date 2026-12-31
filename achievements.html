@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pm-theme');
+        var d = t === 'dark';
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <title>Achievements — Prashant Mishra | IIT Indore</title>
+  <meta name="description" content="Academic honors, hackathons, and competitive programming benchmarks of Prashant Mishra: IIT Indore M.Tech 8.92/10 CGPA, GATE 2025 ECE AIR 1297, JEE Main 2021 (top percentile), Accenture AIC 2026 Top 10 in India, Databricks AQI-Rakshak, Internal SIH 2024 1st place, and Codeforces Specialist (1507, Global Rank 831 Div. 2)." />
+  <meta name="author" content="Prashant Mishra" />
+  <link rel="canonical" href="https://starkgit91.github.io/myportfolio/achievements.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Prashant Mishra" />
+  <meta property="og:title" content="Achievements — Prashant Mishra | IIT Indore" />
+  <meta property="og:description" content="Academic honors, GATE 2025 AIR 1297, JEE Main 2021 (top percentile), Accenture Top 10 India, Databricks AQI-Rakshak, Internal SIH 2024 1st place, and Codeforces Specialist (1507) benchmarks." />
+  <meta property="og:url" content="https://starkgit91.github.io/myportfolio/achievements.html" />
+  <meta property="og:image" content="https://starkgit91.github.io/myportfolio/assets/profile.jpg" />
+  <meta property="og:image:alt" content="Portrait of Prashant Mishra" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Achievements — Prashant Mishra | IIT Indore" />
+  <meta name="twitter:description" content="Academic honors, GATE 2025 AIR 1297, JEE Main 2021 (top percentile), hackathon distinctions, and Codeforces Specialist (1507) benchmarks by Prashant Mishra." />
+  <meta name="twitter:image" content="https://starkgit91.github.io/myportfolio/assets/profile.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Roboto+Slab:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/academic.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="top-spectrum-bar" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand">
+        <span class="google-dots" aria-hidden="true">
+          <span class="g-dot g-dot--blue"></span>
+          <span class="g-dot g-dot--red"></span>
+          <span class="g-dot g-dot--yellow"></span>
+          <span class="g-dot g-dot--green"></span>
+        </span>
+        <span class="nav-brand-name">prashant</span>
+        <span class="nav-brand-affil">· IIT Indore</span>
+      </a>
+
+      <ul class="nav-links" id="primaryNav">
+        <li><a href="index.html" data-route="">about</a></li>
+        <li><a href="research.html" data-route="research">publications</a></li>
+        <li><a href="projects.html" data-route="projects">Projects</a></li>
+        <li><a href="about.html" data-route="about">cv</a></li>
+        <li class="more"><details>
+          <summary>more</summary>
+          <ul>
+            <li><a href="achievements.html" data-route="achievements" class="active" aria-current="page">Achievements</a></li>
+            <li><a href="teaching.html">Teaching</a></li>
+            <li><a href="beyond-academics.html">Beyond Academics</a></li>
+          </ul>
+        </details></li>
+        <li><a href="contact.html" data-route="contact">Contact</a></li>
+        <li class="nav-drawer-cta-item">
+          <a href="assets/Prashant_Mishra_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-drawer-cta">CV PDF ↗</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-search-btn" id="quickJumpBtn" aria-label="Quick jump search" title="Quick jump (⌘K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="nav-search-label">Search</span>
+          <kbd class="nav-search-kbd">⌘K</kbd>
+        </button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <a href="assets/Prashant_Mishra_Academic_CV.pdf" target="_blank" rel="noopener" class="nav-cta btn btn-primary btn-sm">CV PDF</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-content">
+    <section class="page-hero" aria-labelledby="achievements-hero-title">
+      <div class="section-container">
+        <a href="index.html" class="page-hero-back"><span aria-hidden="true">←</span> Back to Home</a>
+        <p class="section-kicker">Recognition &amp; Milestones</p>
+        <h1 id="achievements-hero-title">Achievements</h1>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="achievements-stats-title">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">Key Metrics</p>
+          <h2 id="achievements-stats-title" class="section-title">Academic &amp; Competitive Benchmarks</h2>
+        </div>
+
+        <div data-mount="achievements-stats"></div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--surface" aria-labelledby="achievements-honors-title">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">Academic Record</p>
+          <h2 id="achievements-honors-title" class="section-title">Academic Honors &amp; Distinctions</h2>
+        </div>
+
+        <div data-mount="achievements-honors"></div>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="achievements-hackathons-title">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">Technical Initiatives</p>
+          <h2 id="achievements-hackathons-title" class="section-title">Hackathons &amp; Technical Leadership</h2>
+        </div>
+
+        <div data-mount="achievements-hackathons"></div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--surface" aria-labelledby="achievements-cp-title">
+      <div class="section-container">
+        <div class="section-head">
+          <p class="section-kicker">Algorithms &amp; Data Structures</p>
+          <h2 id="achievements-cp-title" class="section-title">Algorithmic Problem Solving</h2>
+        </div>
+
+        <div data-mount="achievements-cp"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Prashant Mishra · IIT Indore · <a href="https://github.com/starkgit91/myportfolio">source</a></p>
+  </footer>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/data/portfolio-data.js"></script>
+  <script defer src="js/core/theme.js"></script>
+  <script defer src="js/core/nav.js"></script>
+  <script defer src="js/renderers/publications.js"></script>
+  <script defer src="js/renderers/projects.js"></script>
+  <script defer src="js/renderers/sections.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

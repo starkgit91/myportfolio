@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://starkgit91.github.io/myportfolio/sitemap.xml

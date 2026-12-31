@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pm-theme');
+        var d = t === 'dark';
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <title>Prashant Mishra — Hardware Systems &amp; ML Researcher | IIT Indore</title>
+  <meta name="description" content="Academic homepage of Prashant Mishra, M.Tech in Communication &amp; Signal Processing at IIT Indore and C-DAC Intern, RISC-V NSM Team. Research spanning two-issue RV32IM out-of-order RISC-V cores, GPU crossbar interconnects, fused Triton FlashAttention-2/PagedAttention kernels, and LLM/causal RL controllers for O-RAN 5G NR." />
+  <meta name="author" content="Prashant Mishra" />
+  <link rel="canonical" href="https://starkgit91.github.io/myportfolio/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Prashant Mishra" />
+  <meta property="og:title" content="Prashant Mishra — Hardware Systems &amp; ML Researcher" />
+  <meta property="og:description" content="M.Tech in Communication &amp; Signal Processing at IIT Indore (8.92/10) and C-DAC Intern, RISC-V NSM Team. Designing RV32IM out-of-order RISC-V cores, GPU crossbars, FlashAttention-2/PagedAttention kernels, and O-RAN 5G NR slicing controllers." />
+  <meta property="og:url" content="https://starkgit91.github.io/myportfolio/" />
+  <meta property="og:image" content="https://starkgit91.github.io/myportfolio/assets/profile.jpg" />
+  <meta property="og:image:alt" content="Portrait of Prashant Mishra" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Prashant Mishra — Hardware Systems &amp; ML Researcher" />
+  <meta name="twitter:description" content="M.Tech in Communication &amp; Signal Processing at IIT Indore. Research in RISC-V out-of-order architecture, GPU interconnects, FlashAttention-2/PagedAttention, and O-RAN 5G NR slicing." />
+  <meta name="twitter:image" content="https://starkgit91.github.io/myportfolio/assets/profile.jpg" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Prashant Mishra",
+      "url": "https://starkgit91.github.io/myportfolio/",
+      "image": "https://starkgit91.github.io/myportfolio/assets/profile.jpg",
+      "email": [
+        "mailto:mt2502102014@iiti.ac.in",
+        "mailto:mishraprashant.iit@gmail.com"
+      ],
+      "jobTitle": "Hardware Systems Engineer & ML Researcher",
+      "description": "M.Tech student in Communication & Signal Processing at IIT Indore and Intern, RISC-V NSM Team at C-DAC, working across verifiable RISC-V out-of-order processors, GPU crossbar interconnects, fused Triton/PagedAttention inference kernels, and LLM/causal RL controllers for O-RAN 5G NR.",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Indian Institute of Technology Indore",
+        "sameAs": "https://www.iiti.ac.in/"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "National Institute of Technology Andhra Pradesh"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Indore",
+        "addressRegion": "Madhya Pradesh",
+        "addressCountry": "IN"
+      },
+      "knowsAbout": [
+        "Computer Architecture",
+        "RISC-V Out-of-Order Processors",
+        "GPU Interconnects and Crossbars",
+        "RTL Design and Verification",
+        "SystemVerilog and Verilog",
+        "O-RAN and 5G NR Network Slicing",
+        "Mechanism Design and Causal Reinforcement Learning",
+        "ML Systems, FlashAttention-2, and PagedAttention",
+        "Digital IC Design and VLSI",
+        "Signal Processing"
+      ],
+      "sameAs": [
+        "https://github.com/starkgit91",
+        "https://www.linkedin.com/in/prashant-mishra-976708157/",
+        "https://codeforces.com/profile/thetwoface"
+      ]
+    }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Roboto+Slab:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/academic.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="top-spectrum-bar" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand">
+        <span class="google-dots" aria-hidden="true">
+          <span class="g-dot g-dot--blue"></span>
+          <span class="g-dot g-dot--red"></span>
+          <span class="g-dot g-dot--yellow"></span>
+          <span class="g-dot g-dot--green"></span>
+        </span>
+        <span class="nav-brand-name">prashant</span>
+        <span class="nav-brand-affil">· IIT Indore</span>
+      </a>
+
+      <ul class="nav-links" id="primaryNav">
+        <li><a href="index.html" data-route="" class="active" aria-current="page">about</a></li>
+        <li><a href="research.html" data-route="research">publications</a></li>
+        <li><a href="projects.html" data-route="projects">Projects</a></li>
+        <li><a href="about.html" data-route="about">cv</a></li>
+        <li class="more"><details>
+          <summary>more</summary>
+          <ul>
+            <li><a href="achievements.html" data-route="achievements">Achievements</a></li>
+            <li><a href="teaching.html">Teaching</a></li>
+            <li><a href="beyond-academics.html">Beyond Academics</a></li>
+          </ul>
+        </details></li>
+        <li><a href="contact.html" data-route="contact">Contact</a></li>
+        <li class="nav-drawer-cta-item">
+          <a href="assets/Prashant_Mishra_Academic_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-drawer-cta">CV PDF ↗</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-search-btn" id="quickJumpBtn" aria-label="Quick jump search" title="Quick jump (⌘K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="nav-search-label">Search</span>
+          <kbd class="nav-search-kbd">⌘K</kbd>
+        </button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <a href="assets/Prashant_Mishra_Academic_CV.pdf" target="_blank" rel="noopener" class="nav-cta btn btn-primary btn-sm">CV PDF</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-content">
+    <!-- Band 1: Calm Editorial Intro Hero -->
+    <section class="hero hero--editorial" aria-labelledby="hero-name">
+      <div class="section-container section-container--editorial">
+        <div class="hero-intro-grid">
+          <div class="hero-intro-copy">
+            <h1 id="hero-name" class="hero-display">Prashant Mishra</h1>
+            <p class="hero-subtitle">Upcoming engineer at Accenture · M.Tech in Communication &amp; Signal Processing · IIT Indore</p>
+          </div>
+
+        </div>
+
+        <div class="hero-prose">
+          <p>Hey! I like figuring out how computers work, from the digital logic in a circuit to the architecture of a processor. I enjoy reading about computer architecture, designing hardware in Verilog, and working through math and probability problems. Electronics gives me a way to put those ideas to the test.</p>
+          <p>I study Communication and Signal Processing at IIT Indore. For my <a href="research.html#thesis" class="editorial-link">M.Tech thesis</a> with Prof. Dibbendu Roy, I’m exploring how reinforcement learning and language models can help wireless networks share resources.</p>
+          <p>At C-DAC, I’ve been working with the RISC-V NSM Team on logic synthesis and verification for GPU interconnects, crossbar design, and IPOLY cache hashing. I also work on RISC-V processors and GPU inference kernels.</p>
+          <p>I studied Electrical and Electronics Engineering at NIT Andhra Pradesh, with a minor in AI. In my spare time, I enjoy competitive programming and follow <a href="beyond-academics.html" class="editorial-link">chess, Formula 1, and aviation</a>.</p>
+        </div>
+
+        <div class="hero-icon-links" aria-label="Academic and engineering profiles">
+          <a href="mailto:mt2502102014@iiti.ac.in" class="hero-icon-link" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+            <span>Email</span>
+          </a>
+          <a href="https://github.com/starkgit91" target="_blank" rel="noopener noreferrer" class="hero-icon-link" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/prashant-mishra-976708157/" target="_blank" rel="noopener noreferrer" class="hero-icon-link" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://codeforces.com/profile/thetwoface" target="_blank" rel="noopener noreferrer" class="hero-icon-link" title="Codeforces">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="4" height="10" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="17" y="7" width="4" height="13" rx="1"/></svg>
+            <span>Codeforces</span>
+          </a>
+          <a href="assets/Prashant_Mishra_Academic_CV.pdf" target="_blank" rel="noopener" class="hero-icon-link" title="CV PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>CV PDF</span>
+          </a>
+          <button type="button" class="hero-icon-link" title="Copy Email" data-copy-email="mt2502102014@iiti.ac.in">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Email</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Recent News -->
+    <section class="page-section page-section--surface" id="news" aria-labelledby="news-heading">
+      <div class="section-container section-container--editorial">
+        <div class="section-head">
+          <h2 id="news-heading" class="section-title">Recent News</h2>
+        </div>
+        <div data-mount="news-list" data-variant="editorial"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Prashant Mishra · IIT Indore · <a href="https://github.com/starkgit91/myportfolio">source</a></p>
+  </footer>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/data/portfolio-data.js"></script>
+  <script defer src="js/core/theme.js"></script>
+  <script defer src="js/core/nav.js"></script>
+  <script defer src="js/renderers/publications.js"></script>
+  <script defer src="js/renderers/projects.js"></script>
+  <script defer src="js/renderers/sections.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
