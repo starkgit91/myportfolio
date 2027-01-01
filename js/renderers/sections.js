@@ -169,9 +169,9 @@
     }).join('');
   };
 
-  var thesisPartTwo = {"title": "M.Tech Thesis (Part II): Accelerated Resource Allocation for 5G NR Network Slicing using CUDA-RAN and Sionna", "points": ["Planning to model 5G NR slice allocation with NVIDIA Sionna Research Kit and test CUDA-based MAC scheduling with NVIDIA cuMAC in shadow mode to measure scheduling latency.", "Served quantized Qwen models via llama.cpp in the Non-RT RIC. The Near-RT RIC uses a reinforcement learning policy to allocate radio resources across slices."]};
-  function thesisList() {
-    return '<ul>' + thesisPartTwo.points.map(function (point) { return '<li>' + point + '</li>'; }).join('') + '</ul>';
+  var thesisPartTwo = {"title": "M.Tech Thesis (Phase II): Accelerated Resource Allocation for NR Slicing Using CUDA-RAN and Sionna", "points": ["Planning to model 5G NR slice allocation with NVIDIA Sionna Research Kit and test CUDA-based MAC scheduling with NVIDIA cuMAC in shadow mode to measure scheduling latency.", "Served quantized Qwen models via llama.cpp in the Non-RT RIC. The Near-RT RIC uses a reinforcement learning policy to allocate radio resources across slices."]};
+  function thesisList(points) {
+    return '<ul>' + (points || thesisPartTwo.points).map(function (point) { return '<li>' + point + '</li>'; }).join('') + '</ul>';
   }
 
   Portfolio.renderThesisArchitecture = function (container, data) {
@@ -194,7 +194,7 @@
 
     container.innerHTML =
       '<article class="research-note"><h3>System Architecture</h3>' +
-      '<p class="study-byline">M.Tech Thesis (Part I) · Dec. 2025 – Present · ' + u.escapeHtml(thesis.mentor) + '</p>' +
+      '<p class="study-byline">M.Tech Thesis · Dec. 2025 – Present · ' + u.escapeHtml(thesis.mentor) + '</p>' +
       '<p>I study how to allocate radio resources across 5G NR network slices while meeting quality-of-service requirements. The closed-loop system uses the O-RAN Alliance’s near-real-time and non-real-time controllers with OpenAirInterface and srsRAN.</p>' +
       '<ul><li>The language model uses retrieval-augmented generation (RAG) to guide policy decisions. The implementation uses the xApp SDK.</li>' +
       '<li>Causal reinforcement learning adjusts resource blocks across slices. The architecture also supports slicing at the PDCP and RLC layers.</li>' +
@@ -213,7 +213,10 @@
       '<a class="btn btn-xs btn-ghost" href="#pub-' +
       u.escapeHtml(thesis.id) +
       '">Publication Entry ↑</a></div></article>' +
-      '<article class="research-note"><h3>' + thesisPartTwo.title + '</h3><p class="study-byline">Ongoing</p>' + thesisList() + '</article>';
+      '<article class="research-note"><h3>' + thesisPartTwo.title + '</h3><p class="study-byline">Ongoing</p>' + thesisList([
+        thesisPartTwo.points[1],
+        'I plan to model 5G NR network slices in NVIDIA Sionna and measure CUDA-RAN MAC scheduling latency with NVIDIA cuMAC in shadow mode.'
+      ]) + '</article>';
   };
 
   Portfolio.renderResearchDeepDive = function (container, data) {
@@ -310,7 +313,7 @@
     if (teachingIndex >= 0) {
       allItems = allItems.slice();
       allItems.splice(teachingIndex, 0,
-        { category: 'Research', title: 'M.Tech Thesis (Part I): Efficient Resource Allocation in 5G NR Slicing via LLMs and Causal RL', period: 'Dec. 2025 – Present', institution: 'IIT Indore · Supervisor: Prof. Dibbendu Roy', description: 'Developing a framework for allocating radio resource blocks across 5G NR slices using language models and causal reinforcement learning.' },
+        { category: 'Research', title: 'M.Tech Thesis: Efficient Resource Allocation in 5G NR Slicing via LLMs and Causal RL', period: 'Dec. 2025 – Present', institution: 'IIT Indore · Supervisor: Prof. Dibbendu Roy', description: 'Developing a framework for allocating radio resource blocks across 5G NR slices using language models and causal reinforcement learning.' },
         { category: 'Research', title: thesisPartTwo.title, period: 'Ongoing', institution: 'IIT Indore', points: thesisPartTwo.points });
     }
     var education = container.dataset.group === 'education';
@@ -696,8 +699,8 @@
       '</span>' +
       '<h3 class="cp-title">' +
       u.escapeHtml(cp.platform || 'Codeforces') +
-      ' — @' +
-      u.escapeHtml(cp.handle || '') +
+      ' — <a href="' + profileHref + '">' +
+      u.escapeHtml(cp.handle || '') + '</a>' +
       '</h3>' +
       '</div>' +
       '<div class="cp-badges">' +
@@ -742,7 +745,7 @@
       (profileHref
         ? '<a class="btn btn-xs btn-primary" href="' +
           profileHref +
-          '" target="_blank" rel="noopener noreferrer">Codeforces Profile ↗</a>'
+          '" target="_blank" rel="noopener noreferrer">prashantmishra</a>'
         : '') +
       (standingsHref
         ? '<a class="btn btn-xs btn-outline" href="' +
@@ -860,8 +863,8 @@
 
     if (links.codeforces) {
       var cfHandles = links.codeforcesAltHandle
-        ? (links.codeforcesHandle || 'thetwoface') + ' / ' + links.codeforcesAltHandle
-        : (links.codeforcesHandle || 'thetwoface');
+        ? (links.codeforcesHandle || 'prashantmishra') + ' / ' + links.codeforcesAltHandle
+        : (links.codeforcesHandle || 'prashantmishra');
       channels.push({
         label: 'Codeforces',
         value: cfHandles + ' · Specialist (1507)',

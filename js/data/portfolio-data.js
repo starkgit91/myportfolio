@@ -45,9 +45,9 @@
       links: {
         github: 'https://github.com/starkgit91',
         linkedin: 'https://www.linkedin.com/in/prashant-mishra-976708157/',
-        codeforces: 'https://codeforces.com/profile/thetwoface',
-        codeforcesHandle: 'thetwoface',
-        codeforcesAltHandle: 'Prashantsubmits',
+        codeforces: 'https://codeforces.com/profile/prashantmishra',
+        codeforcesHandle: 'prashantmishra',
+        codeforcesAltHandle: '',
         codeforcesStandingsUrl:
           'https://codeforces.com/contest/2153/standings/participant/221008623#p221008623'
       },
@@ -859,11 +859,11 @@
         id: 'service-cp-mentoring',
         verified: true,
         role: 'Algorithmic Problem Solving & Open Solutions',
-        organization: 'Codeforces (Prashantsubmits / thetwoface) · Open C++ Archives',
+        organization: 'Codeforces (prashantmishra) · Open C++ Archives',
         period: 'Ongoing',
         color: 'yellow',
         summary:
-          'Active competitive programmer rated Specialist (1507) on Codeforces with Global Rank 831 in Codeforces Round 1043 (Div. 2), 700+ problems solved under Prashantsubmits (1,000+ across archives), maintaining open-source C++ algorithm repositories.',
+          'Active competitive programmer rated Specialist (1507) on Codeforces with Global Rank 831 in Codeforces Round 1043 (Div. 2), 700+ problems solved under prashantmishra (1,000+ across archives), maintaining open-source C++ algorithm repositories.',
         highlights: [
           'Global Rank 831 in Codeforces Round 1043 (Div. 2) · Specialist (1507)',
           'Public C++ reference solutions in Codeforces-Solutions & neetcode-submissions'
@@ -1004,7 +1004,7 @@
         },
         {
           title: 'Competitive Programming — Specialist (1507) & Rank 831',
-          detail: 'Rated Specialist (1507) on Codeforces (Prashantsubmits / thetwoface), achieving Global Rank 831 in Codeforces Round 1043 (Div. 2) with 700+ problems under Prashantsubmits (1,000+ across archives).',
+          detail: 'Rated Specialist (1507) on Codeforces (prashantmishra), achieving Global Rank 831 in Codeforces Round 1043 (Div. 2) with 700+ problems under prashantmishra (1,000+ across archives).',
           color: 'yellow'
         },
         {
@@ -1045,12 +1045,12 @@
       ],
       competitiveProgramming: {
         platform: 'Codeforces',
-        handle: 'Prashantsubmits / thetwoface',
+        handle: 'prashantmishra',
         rank: 'Specialist',
         rating: 1507,
         bestContestRank: 'Global Rank 831 · Round 1043 (Div. 2)',
         problemsSolved: '1000+',
-        profileUrl: 'https://codeforces.com/profile/thetwoface',
+        profileUrl: 'https://codeforces.com/profile/prashantmishra',
         standingsUrl:
           'https://codeforces.com/contest/2153/standings/participant/221008623#p221008623',
         repos: [
@@ -1064,7 +1064,7 @@
           }
         ],
         summary:
-          'Rated Specialist (1507) on Codeforces with Global Rank 831 in Codeforces Round 1043 (Div. 2) and 700+ problems solved under Prashantsubmits (1,000+ across open C++ archives)—spanning dynamic programming, graphs, segment trees, and combinatorics.'
+          'Rated Specialist (1507) on Codeforces with Global Rank 831 in Codeforces Round 1043 (Div. 2) and 700+ problems solved under prashantmishra (1,000+ across open C++ archives)—spanning dynamic programming, graphs, segment trees, and combinatorics.'
       }
     },
 
@@ -1238,7 +1238,7 @@
         externalLinks: [
           { label: 'GitHub', href: 'https://github.com/starkgit91' },
           { label: 'LinkedIn', href: 'https://www.linkedin.com/in/prashant-mishra-976708157/' },
-          { label: 'Codeforces', href: 'https://codeforces.com/profile/thetwoface' },
+          { label: 'Codeforces', href: 'https://codeforces.com/profile/prashantmishra' },
           {
             label: 'CV PDF',
             href: 'assets/Prashant_Mishra_Academic_CV.pdf'
