@@ -169,7 +169,7 @@
     }).join('');
   };
 
-  var thesisPartTwo = {"title": "M.Tech Thesis (Phase II): Accelerated Resource Allocation for NR Slicing Using CUDA-RAN and Sionna", "points": ["Planning to model 5G NR slice allocation with NVIDIA Sionna Research Kit and test CUDA-based MAC scheduling with NVIDIA cuMAC in shadow mode to measure scheduling latency.", "Served quantized Qwen models via llama.cpp in the Non-RT RIC. The Near-RT RIC uses a reinforcement learning policy to allocate radio resources across slices."]};
+  var thesisPartTwo = {"title": "Phase II: Accelerated Resource Allocation for NR Slicing Using CUDA-RAN and Sionna", "points": ["Planning to model 5G NR slice allocation with NVIDIA Sionna Research Kit and test CUDA-based MAC scheduling with NVIDIA cuMAC in shadow mode to measure scheduling latency.", "Served quantized Qwen models via llama.cpp in the Non-RT RIC. The Near-RT RIC uses a reinforcement learning policy to allocate radio resources across slices."]};
   function thesisList(points) {
     return '<ul>' + (points || thesisPartTwo.points).map(function (point) { return '<li>' + point + '</li>'; }).join('') + '</ul>';
   }
