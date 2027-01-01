@@ -169,7 +169,7 @@
     }).join('');
   };
 
-  var thesisPartTwo = {"title": "M.Tech Thesis (Part II): CUDA-Accelerated AI-RAN Resource Allocation", "points": ["Modeling AI-RAN architecture and resource allocation in NVIDIA Sionna and exploring CUDA acceleration.", "Integrating large language models into the non-real-time RIC and reinforcement learning into the real-time and near-real-time RICs."]};
+  var thesisPartTwo = {"title": "M.Tech Thesis (Part II): GPU-Accelerated Network Slicing and Resource Allocation in 5G NR", "points": ["Planning to model 5G NR slice allocation with NVIDIA Sionna Research Kit and test CUDA-based MAC scheduling with NVIDIA cuMAC in shadow mode to measure scheduling latency.", "Served quantized Qwen models via llama.cpp in the Non-RT RIC. The Near-RT RIC uses a reinforcement learning policy to allocate radio resources across slices."]};
   function thesisList() {
     return '<ul>' + thesisPartTwo.points.map(function (point) { return '<li>' + point + '</li>'; }).join('') + '</ul>';
   }
