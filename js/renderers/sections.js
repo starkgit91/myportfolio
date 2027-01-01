@@ -169,6 +169,11 @@
     }).join('');
   };
 
+  var thesisPartTwo = {"title": "M.Tech Thesis (Part II): CUDA-Accelerated AI-RAN Resource Allocation", "points": ["Modeling AI-RAN architecture and resource allocation in NVIDIA Sionna and exploring CUDA acceleration.", "Integrating large language models into the non-real-time RIC and reinforcement learning into the real-time and near-real-time RICs."]};
+  function thesisList() {
+    return '<ul>' + thesisPartTwo.points.map(function (point) { return '<li>' + point + '</li>'; }).join('') + '</ul>';
+  }
+
   Portfolio.renderThesisArchitecture = function (container, data) {
     var u = getUtils();
     var thesis = data.publications.find(function (p) { return p.id === 'pub-oran-llm-thesis'; });
@@ -189,7 +194,7 @@
 
     container.innerHTML =
       '<article class="research-note"><h3>System Architecture</h3>' +
-      '<p class="study-byline">M.Tech thesis · Dec. 2025 – Present · ' + u.escapeHtml(thesis.mentor) + '</p>' +
+      '<p class="study-byline">M.Tech Thesis (Part I) · Dec. 2025 – Present · ' + u.escapeHtml(thesis.mentor) + '</p>' +
       '<p>I study how to allocate radio resources across 5G NR network slices while meeting quality-of-service requirements. The closed-loop system uses the O-RAN Alliance’s near-real-time and non-real-time controllers with OpenAirInterface and srsRAN.</p>' +
       '<ul><li>The language model uses retrieval-augmented generation (RAG) to guide policy decisions. The implementation uses the xApp SDK.</li>' +
       '<li>Causal reinforcement learning adjusts resource blocks across slices. The architecture also supports slicing at the PDCP and RLC layers.</li>' +
@@ -207,7 +212,8 @@
         : '') +
       '<a class="btn btn-xs btn-ghost" href="#pub-' +
       u.escapeHtml(thesis.id) +
-      '">Publication Entry ↑</a></div></article>';
+      '">Publication Entry ↑</a></div></article>' +
+      '<article class="research-note"><h3>' + thesisPartTwo.title + '</h3><p class="study-byline">Ongoing</p>' + thesisList() + '</article>';
   };
 
   Portfolio.renderResearchDeepDive = function (container, data) {
@@ -300,6 +306,13 @@
     if (!container) return;
     var u = getUtils();
     var allItems = data && Array.isArray(data.timeline) ? data.timeline : [];
+    var teachingIndex = allItems.findIndex(function (item) { return item.id === 'tl-iiti-ta'; });
+    if (teachingIndex >= 0) {
+      allItems = allItems.slice();
+      allItems.splice(teachingIndex, 0,
+        { category: 'Research', title: 'M.Tech Thesis (Part I): Efficient Resource Allocation in 5G NR Slicing via LLMs and Causal RL', period: 'Dec. 2025 – Present', institution: 'IIT Indore · Supervisor: Prof. Dibbendu Roy', description: 'Developing a framework for allocating radio resource blocks across 5G NR slices using language models and causal reinforcement learning.' },
+        { category: 'Research', title: thesisPartTwo.title, period: 'Ongoing', institution: 'IIT Indore', points: thesisPartTwo.points });
+    }
     var education = container.dataset.group === 'education';
     var degreeInstitutions = {
       'tl-iiti-mtech': 'Indian Institute of Technology Indore',
@@ -316,7 +329,7 @@
         '</div><p class="affiliation">' +
         esc(education ? item.title : item.institution) + '</p>' +
         (education ? '<p class="degree-date">' + esc(item.period) + ' · ' + esc(item.highlight.replace(' / 10', '/10')) + '</p>' : '') +
-        (item.id === 'tl-cbse-2020' ? '' : '<p class="entry-description">' + esc(item.description) + '</p>') + '</article>';
+        (item.points ? thesisList() : item.id === 'tl-cbse-2020' ? '' : '<p class="entry-description">' + esc(item.description) + '</p>') + '</article>';
     }).join('');
   };
 
