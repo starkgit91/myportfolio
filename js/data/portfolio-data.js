@@ -389,7 +389,7 @@
     projects: [
       {
         id: 'riscv32-ooo-pipelined-processor-design',
-        title: 'RV32IM Out-of-Order & Pipelined RISC-V Processor',
+        title: '32-bit Two-Issue Superscalar Out-of-Order RISC-V Processor',
         overview: "I extended a five-stage RISC-V processor into a core that can issue two instructions at a time and execute them out of order.",
         subtitle: 'Two-Issue RV32IM_Zicsr_Zifencei Core + 5-Stage Pipelined Lineage',
         category: 'Hardware & RTL',
